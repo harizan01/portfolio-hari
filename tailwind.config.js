@@ -1,50 +1,50 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
-        accent: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-          700: '#7e22ce',
-          800: '#6b21a8',
-          900: '#581c87',
-          DEFAULT: '#a855f7',
-        },
-        border: 'hsl(var(--border))',
+        ink: '#0E0E10',
+        paper: '#F4F1EA',
+        cream: '#FFF8EC',
+        // status colours: green = healthy / running, amber = warning, tomato = incident
+        ok: { DEFAULT: '#1FC77E', deep: '#0B6B44' },
+        warn: '#FFB020',
+        tomato: '#F2542D',
+        cobalt: '#2E5BFF',
+        navy: '#141A3C',
+        // sticker pastels
+        butter: '#FFE066',
+        sky: '#A8DBFF',
+        mint: '#A9F0C9',
+        lilac: '#D4C6FF',
+        peach: '#FFC4A8',
+        pink: '#FFB3DE',
+        linkedin: '#0A66C2',
       },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.5s ease-out',
-        'float': 'float 6s ease-in-out infinite',
+      boxShadow: {
+        'hard-sm': '0 2px 0 0 #0E0E10',
+        hard: '0 4px 0 0 #0E0E10',
+        'hard-md': '0 6px 0 0 #0E0E10',
+        'hard-lg': '0 8px 0 0 #0E0E10',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
+        blink: { '0%, 49%': { opacity: '1' }, '50%, 100%': { opacity: '0' } },
+        bob: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+      },
+      animation: {
+        blink: 'blink 1.1s steps(1) infinite',
+        bob: 'bob 5s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
   },
   plugins: [],
-}
+};

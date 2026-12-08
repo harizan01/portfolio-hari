@@ -1,107 +1,102 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   html {
-    @apply scroll-smooth;
-    scroll-padding-top: 100px;
-    /* Offset for fixed navigation */
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* fixed nav */
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply antialiased text-slate-900;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    position: relative;
-    overflow-x: hidden;
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: clip;
   }
 
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: linear-gradient(135deg,
-        #f0fdf4 0%,
-        #f3e8ff 25%,
-        #dbeafe 50%,
-        #ecfdf5 75%,
-        #faf5ff 100%);
-    background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
+  ::selection {
+    background: #ffe066;
+    color: #0e0e10;
   }
 
-  @keyframes gradientShift {
-    0% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-
-    100% {
-      background-position: 0% 50%;
-    }
+  :focus-visible {
+    outline: 3px solid #2e5bff;
+    outline-offset: 3px;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-bold tracking-tight;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg shadow-purple-500/5;
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  .btn-primary {
-    @apply px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all duration-300;
+  /* small monospace label above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] sm:text-xs;
   }
 
-  .btn-secondary {
-    @apply px-6 py-3 rounded-full bg-white/90 backdrop-blur-sm text-slate-700 font-semibold border border-slate-200 hover:bg-white hover:border-purple-300 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300;
+  /* big, tight display type */
+  .display {
+    @apply font-display font-extrabold leading-[0.92] tracking-[-0.045em];
   }
 
-  .section-container {
-    @apply max-w-7xl mx-auto px-6 py-20 md:py-32;
+  /* the italic serif word inside a display heading */
+  .accent {
+    @apply font-serif font-normal italic tracking-[-0.01em];
   }
 
-  .pill-nav {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-white/40 shadow-sm hover:shadow-md transition-all duration-300;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-display text-[15px] font-bold shadow-hard transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-hard-md active:translate-y-0.5 active:shadow-hard-sm;
   }
 
-  /* Custom Scrollbar for Project Modal */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
+  .btn-dark {
+    @apply btn bg-ink text-cream;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(148, 163, 184, 0.1);
-    border-radius: 10px;
+  .btn-light {
+    @apply btn bg-cream text-ink;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #a855f7, #10b981);
-    border-radius: 10px;
+  .card-hard {
+    @apply rounded-3xl border-2 border-ink bg-white shadow-hard;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(to bottom, #9333ea, #059669);
+  .dot-grid {
+    background-image: radial-gradient(rgba(14, 14, 16, 0.16) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+
+  .dot-grid-light {
+    background-image: radial-gradient(rgba(255, 248, 236, 0.13) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+
+  /* hollow numbers; stroke colour comes from an inline style */
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke-width: 2px;
+  }
+
+  /* horizontal scrollers without a visible bar */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
